@@ -104,6 +104,16 @@ public class ProjectController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/projects/by-user/{telegram_user_id}/summary")
+    @GetProjectsSummaryByTelegramUserIdDocs
+    public ResponseEntity<ProjectsSummaryResponse> getProjectsSummaryByTelegramUserId(
+            @Positive(message = "Telegram user ID must be positive")
+            @PathVariable("telegram_user_id") Long telegramUserId
+    ) {
+        ProjectsSummaryResponse response = projectService.getProjectsSummaryToUserId(telegramUserId);
+        return ResponseEntity.ok(response);
+    }
+
     private void checkForPresenceOfStudentUserRole(List<String> userRoles) {
         if (!userRoles.contains(ROLE_STUDENT)) {
             log.warn("User is not a student");
